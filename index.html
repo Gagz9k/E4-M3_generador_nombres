@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Generador de Nombre de Usuario</title>
+  
+<!-- vamoh a hacer el css aqui pk es un ejercicio  -->
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 500px;
+      margin: 40px auto;
+      padding: 20px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+      margin-bottom: 4px;
+    }
+    input {
+      width: 100%;
+      padding: 8px;
+      box-sizing: border-box;
+    }
+    button {
+      margin-top: 15px;
+      padding: 10px 15px;
+      cursor: pointer;
+    }
+    #resultado {
+      margin-top: 20px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<!-- calmachionnn  -->
+<!-- ////////////  -->
+<!-- Parte visual  -->
+
+<body>
+  <h1>Generador de Nombre de Usuario 🤖</h1>
+
+  <label for="nombre">Nombre:</label>
+  <input type="text" id="nombre" placeholder="Ingresa tu nombre">
+
+  <label for="apellido">Apellido:</label>
+  <input type="text" id="apellido" placeholder="Ingresa tu apellido">
+
+  <button id="btnGenerar">Generar nombre de usuario</button>
+
+  <p id="resultado"></p>
+
+<!-- Parte visual  -->
+<!-- ////////////  -->
+<!-- codigo/logica -->
+  <script>
+
+    document.getElementById("btnGenerar").addEventListener("click", function () {
+// 1. Captura de datos 
+      let nombre = document.getElementById("nombre").value.trim();
+      let apellido = document.getElementById("apellido").value.trim();
+
+// Validación 
+      if (nombre === "" || apellido === "") {
+        alert("Por favor, ingresa tu nombre y apellido.");
+        return;
+      }
+
+// 2. Procesamiento de los nombres
+      let inicialNombre = nombre.slice(0, 1).toLowerCase();
+      let primerasTresApellido = apellido.slice(0, 3).toLowerCase();
+
+      // 3. Randomizador digitos
+      let numeroAleatorio = Math.floor(Math.random() * 90) + 10;
+
+      // 4. Estructura del nuevo nonmbre
+      let nombreUsuario = inicialNombre + primerasTresApellido + numeroAleatorio;
+
+      // 5.Resultado
+      let parrafoResultado = document.getElementById("resultado");
+      parrafoResultado.textContent = "Tu nuevo nombre de usuario es: " + nombreUsuario;
+
+      // Opcional; consola
+      console.log("Tu nuevo nombre de usuario es: " + nombreUsuario);
+    });
+  </script>
+
+  <!-- codigo/logica -->
+   
+</body>
+</html>
